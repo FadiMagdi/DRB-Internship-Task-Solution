@@ -1,6 +1,4 @@
-Here's the `README.md` content, carefully crafted to reflect the exact implementation details of your provided `scheduling-app.js` and `db.js`, along with your specific requirements and assumptions.
 
----
 
 # DRB Internship - Route Scheduling System API
 
@@ -252,19 +250,5 @@ All endpoints are prefixed with `/api`.
 *   **Express.js**: Fast, unopinionated, minimalist web framework for Node.js.
 *   **SQLite3**: Lightweight, file-based relational database.
 
-## Future Enhancements
-
-While the core requirements are met, there are several areas for potential future improvements:
-
-*   **Structured `GET /api/schedule` Response**: Change the response of `/api/schedule` to return structured JSON objects instead of descriptive strings, providing more programmatic access to assignment details.
-*   **Route Status Management**: Implement a `status` field in the `routes` table (e.g., 'pending', 'assigned', 'completed') and update it accordingly throughout the scheduling and availability management processes.
-*   **Improved Input Validation**: Enhance validation for incoming request payloads. For example, in `POST /api/drivers`, ensure `availability` is a boolean and handle `false` values correctly.
-*   **Consistent Error Handling**: Ensure all error responses use appropriate HTTP status codes (e.g., `400 Bad Request` for client-side errors instead of `500 Internal Server Error`).
-*   **Bug Fix: Duplicate `res.json()`**: The `GET /api/drivers` endpoint currently calls `res.json(drivers)` twice, which is a bug and will cause an error. This needs to be fixed.
-*   **Advanced Scheduling Logic**: Explore more sophisticated algorithms for route assignment, such as considering driver location, route priorities, or supporting multiple route assignments for a single driver (if business rules change).
-*   **API Documentation**: Use tools like Swagger/OpenAPI to generate interactive API documentation.
-*   **Authentication/Authorization**: Secure API endpoints for restricted access.
-*   **Automatic Driver Availability**: Implement logic to automatically free up drivers after a certain `estimatedTime` or through a more robust "route completion" mechanism, rather than manual `PUT` requests.
-*   **Pagination**: Implement pagination for `GET /routes` and `GET /drivers` to handle a large number of records efficiently.
 
 ---
